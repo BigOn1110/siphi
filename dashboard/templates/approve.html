@@ -47,9 +47,16 @@
     <hr>
     <h3>Kill switch</h3>
     <p>Stops all workflows immediately. Use it if anything looks wrong.</p>
+    {% if kill_active %}
+    <p class="note"><strong>The kill switch is ACTIVE.</strong> No work is running. Clearing it does not resume stopped tasks.</p>
+    <form method="post" action="/kill-switch/clear">
+      <button type="submit">Clear the kill switch</button>
+    </form>
+    {% else %}
     <form method="post" action="/kill-switch">
       <button type="submit" class="danger">Stop all work</button>
     </form>
+    {% endif %}
   </main>
 </body>
 </html>
