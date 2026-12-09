@@ -1,7 +1,7 @@
 # SIPHI — Autonomous AI Business Operator
 
-**Owner:** TECEEF Corp
-**Status:** skeleton — the project structure and the safety rules are real; the working prototype is not built yet. Do not sell anything from this repository until the day-18 milestone in the feasibility report is met.
+**Owner:** TECCEF.CORP
+**Status:** working prototype — the first milestone is met: SIPHI completes a research-report workflow end to end in demo mode, verifies the result, records it, and produces a report. See `PROTOTYPE-DEMO.md` for the honest record of what the demo did (9 Dec 2026, task complete, 8 claims verified, $0 spent). Do not sell anything from this repository until the day-18 milestone in the feasibility report is met, and do not expose the dashboard to the internet until it has a login.
 
 SIPHI is a small AI business operator, not a chatbot. It takes an approved task, does the work through a defined workflow, checks its own result, records everything it did, and reports measurable outcomes to its human owner. Nothing leaves the building — no email to a customer, no payment, no public post — without a human saying yes.
 
@@ -58,20 +58,19 @@ cd siphi
 # 2. Copy the settings file and fill in your own keys (never commit the real one)
 cp .env.example .env
 
-# 3. Create the database (SQLite locally; Neon Postgres on the server)
-#    The schema is in data/schema.sql.
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt   # TODO: requirements.txt does not exist yet — see below
+# 3. Run the tests (creates a venv, installs requirements.txt, runs the suite)
+./scripts/run_tests.sh
 
-# 4. Run the tests
-python3 -m unittest discover -s tests -v
+# 4. Run the demo — one research-report workflow end to end, in demo mode
+python3 run_demo.py --approve-plan --approve-send
+# Output goes to demo-output/ (report.md, verification.json, daily-report.json,
+# run-log.json). See PROTOTYPE-DEMO.md for what the demo did and what is
+# simulated. For a live run with a real Gemini free-tier key, see
+# PROTOTYPE-DEMO.md, "Live run".
 
-# 5. Start the dashboard
-uvicorn dashboard.app:app --reload   # TODO: dashboard is a skeleton; routes are stubs
+# 5. Start the dashboard (localhost only — no login yet)
+uvicorn dashboard.app:app --host 127.0.0.1 --port 8000
 ```
-
-TODO (before the prototype milestone): create `requirements.txt` (fastapi, uvicorn, jinja2, httpx), wire the dashboard to the recorder, and connect the orchestrator to the Activepieces workflow in `workflows/research-report.json`.
 
 Server install: see `scripts/setup.sh` and `docs/operations.md`.
 
@@ -87,14 +86,18 @@ Server install: see `scripts/setup.sh` and `docs/operations.md`.
 ```
 siphi/
 ├── README.md                  # This file
+├── PROTOTYPE-DEMO.md          # Honest record of the first demo run (9 Dec 2026)
+├── run_demo.py                # Demo runner: full cycle in demo or live mode
 ├── LICENSE                    # MIT for SIPHI's own code
 ├── .env.example               # Every setting, with fake values
 ├── .gitignore                 # Never commit real keys or customer data
+├── requirements.txt           # Dashboard dependencies (core needs only stdlib)
+├── demo-output/               # Demo evidence (gitignored): report, verification, logs
 ├── docs/                      # architecture, operations, service catalogue, decisions
 ├── siphi-core/                # orchestrator, model adapter, verifier, recorder, reporter
-├── workflows/                 # Activepieces workflow: research → draft report
+├── workflows/                 # Activepieces workflow: research → draft report (skeleton; the prototype runs locally in Python, Activepieces import is a later step)
 ├── dashboard/                 # FastAPI app: tasks, approvals, customers, daily report
 ├── data/                      # schema.sql; backups/ (never commit real customer data)
-├── tests/                     # verifier, recorder, adapter tests
-└── scripts/                   # setup.sh (Oracle VM), backup.sh (database dump)
+├── tests/                     # verifier, recorder, adapter, orchestrator, dashboard tests
+└── scripts/                   # setup.sh (Oracle VM), backup.sh (database dump), run_tests.sh
 ```
