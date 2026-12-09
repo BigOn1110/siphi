@@ -1,0 +1,4 @@
+# Database backups live here. Never commit a real backup file:
+# a dump may contain real customer data. .gitignore excludes everything
+# in this folder except this .gitkeep.
+# Take a backup with ./scripts/backup.sh and copy the dump off the VM.
