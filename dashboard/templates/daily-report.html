@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIPHI — Daily report</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>SIPHI</h1>
+    <nav>
+      <a href="/">Tasks</a>
+      <a href="/approve">Approve</a>
+      <a href="/customers">Customers</a>
+      <a href="/report" class="active">Daily report</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Daily report — {{ report.day }}</h2>
+    <ul>
+      <li>Tasks: {{ report.tasks_total }}</li>
+      <li>Complete: {{ report.tasks_complete }}</li>
+      <li>Blocked: {{ report.tasks_blocked }}</li>
+      <li>AI requests used: {{ report.ai_requests_used if report.ai_requests_used is not none else "not counted yet" }}</li>
+      <li>Cost: {{ report.cost }} MXN</li>
+      <li>Revenue: {{ report.revenue }} MXN</li>
+    </ul>
+    {% if report.tasks %}
+    <table>
+      <thead><tr><th>ID</th><th>Topic</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for task in report.tasks %}
+        <tr><td>{{ task.id }}</td><td>{{ task.topic }}</td><td>{{ task.status }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">No tasks today.</p>
+    {% endif %}
+    {% if report.note %}<p class="note">{{ report.note }}</p>{% endif %}
+  </main>
+</body>
+</html>

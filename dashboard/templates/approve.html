@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIPHI — Approve</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>SIPHI</h1>
+    <nav>
+      <a href="/">Tasks</a>
+      <a href="/approve" class="active">Approve</a>
+      <a href="/customers">Customers</a>
+      <a href="/report">Daily report</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Approve</h2>
+    <p><strong>Gate 1</strong> — approve a plan before any work starts. <strong>Gate 2</strong> — approve a finished draft before anything is sent to a customer. No approval, no work. No approval, no send.</p>
+    {% if tasks %}
+    <table>
+      <thead><tr><th>ID</th><th>Topic</th><th>Status</th><th></th><th></th></tr></thead>
+      <tbody>
+        {% for task in tasks %}
+        <tr>
+          <td>{{ task.id }}</td><td>{{ task.topic }}</td><td>{{ task.status }}</td>
+          <td>
+            <form method="post" action="/approve/{{ task.id }}">
+              <button type="submit">Approve</button>
+            </form>
+          </td>
+          <td>
+            <form method="post" action="/reject/{{ task.id }}">
+              <input type="text" name="reason" placeholder="Reason (required)" required>
+              <button type="submit">Reject</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">Nothing waiting for approval.</p>
+    {% endif %}
+    <hr>
+    <h3>Kill switch</h3>
+    <p>Stops all workflows immediately. Use it if anything looks wrong.</p>
+    <form method="post" action="/kill-switch">
+      <button type="submit" class="danger">Stop all work</button>
+    </form>
+  </main>
+</body>
+</html>
