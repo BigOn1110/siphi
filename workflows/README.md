@@ -26,3 +26,5 @@ One workflow exists today. Add a new one only when a real customer needs it — 
 - The draft is never sent to a customer from this workflow. Verification (`siphi-core/verifier.py`) and the founder's approval (Gate 2) happen first, in the orchestrator.
 
 **Status:** skeleton. Import `research-report.json` into Activepieces Community Edition and complete each step's piece configuration there. The step names and order are fixed; the credentials and model settings live in `.env` on the server, never in this file.
+
+**Note (9 Dec 2026):** the working prototype executes this workflow locally in Python (`siphi-core/orchestrator.py` + `research.py` + `drafter.py`), not through Activepieces. The Activepieces import is a later step, after the first live run and the first customer — importing it now would add a second execution path to maintain before the first one has earned anything.
