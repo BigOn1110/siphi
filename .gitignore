@@ -32,6 +32,13 @@ data/backups/*
 data/customer/
 *.pdf
 
+# Demo output — the generated report and run logs from run_demo.py.
+# They are evidence of a run, not source code; keep them out of git.
+demo-output/
+
+# Kill-switch flag file (created by the dashboard, read by the orchestrator).
+data/kill-switch.flag
+
 # OS and editor files
 .DS_Store
 Thumbs.db
