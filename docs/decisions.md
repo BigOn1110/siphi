@@ -39,8 +39,38 @@ Every technical and business decision, with a date and a reason. When a free tie
 - **Why:** the founding brief spelled it TECCEF.CORP; the founder confirmed on 9 Dec 2026 that TECEEF is correct and TECCEF was a misspelling. Use TECEEF everywhere, including the repository, the dashboard, and any customer-facing material.
 - **Source:** founder, 9 Dec 2026.
 
+## 2026-12-09 — Prototype milestone met: first workflow runs end to end
+
+- **Decision:** the prototype is declared working for the first milestone (day-18 in the feasibility report, reached early).
+- **What ran:** `run_demo.py` completed the full cycle (observe → analyze → plan → propose → execute → verify → record → report → improve) on the topic "Opciones gratuitas de facturación CFDI para freelancers en México": 4 sources fetched, 1 dropped, 8 claims drafted, strict verification passed, task recorded `complete` in SQLite, both approval gates recorded. 0 AI requests, $0 spent, $0 earned. Full record: `PROTOTYPE-DEMO.md`.
+- **Source:** demo run 9 Dec 2026, task `demo-20261209-222630`.
+
+## 2026-12-09 — No-key web search is bot-blocked; operator supplies seed URLs
+
+- **Decision:** the prototype does not pretend to search. `research.py` keeps real search-provider code (DuckDuckGo, Bing) that raises `ResearchError` when blocked, and `run_demo.py` takes source URLs from the operator.
+- **Why:** live tests on 9 Dec 2026 showed every no-key search path blocked from this machine: DuckDuckGo anomaly page, Bing unrelated results, Mojeek captcha, Yahoo 403, Brave 429, Yandex verification page. Page fetching itself works. The honest workaround is seeded-source mode: the operator finds URLs with a normal browser search; SIPHI fetches, reads and verifies every page itself. The run log says so.
+- **Source:** prototype build, 9 Dec 2026.
+
+## 2026-12-09 — Link checker sends a browser User-Agent
+
+- **Decision:** `verifier.py`'s link check sends a browser `User-Agent` on HEAD and GET.
+- **Why:** the first demo attempt failed verification because the checker used Python-urllib's default agent and Mercado Pago blocked it — the link was reported unchecked and the strict verifier correctly failed the run. The fix is in the checker, not in the verifier's strictness: fail-on-unchecked stays on.
+- **Source:** demo run 9 Dec 2026 (first attempt failed, second passed after the fix).
+
+## 2026-12-09 — SQLite connection shared across threads
+
+- **Decision:** `recorder.py` opens SQLite with `check_same_thread=False`.
+- **Why:** the FastAPI dashboard serves requests from several threads against one connection; without it the dashboard tests failed with a threading error. Every write is committed immediately, so no thread reads a half-written row. This is a local-only setting; the production database is Neon Postgres.
+- **Source:** dashboard wiring, 9 Dec 2026.
+
 ## 2026-12-09 — Dashboard built by the founder (FastAPI + plain HTML)
 
 - **Decision:** the dashboard is a small FastAPI app with plain HTML templates, built by the founder, served from the same free server.
 - **Why:** it is exactly hers, holds no customer data anywhere else, and has no licence or commercial-use restriction. Vercel Hobby is for non-commercial personal use only and would need Pro ($20/month) for a commercial product. The dashboard needs four screens and nothing more: task list, approval screen, customer and revenue list, daily report.
 - **Source:** feasibility report, Sections 2.4 and 4.
+
+## 2026-12-09 — Public name is TECCEF.CORP (supersedes the TECEEF decision above)
+
+- **Decision:** the public company name is TECCEF.CORP. Use it everywhere, including the repository, the dashboard, and any customer-facing material.
+- **Why:** the founder first confirmed TECEEF Corp earlier on 9 Dec 2026, then confirmed TECCEF.CORP on 9 Dec 2026 — "use the logo as is". The logo reads TECCEF.CORP, and all public identity work (handles, repo slugs, domain, logo) uses TECCEF. The earlier TECEEF entry above is kept as history; this entry supersedes it.
+- **Source:** founder decision, 9 Dec 2026.
